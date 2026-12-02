@@ -4,10 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Bengkel Mulia Motor Curug</title>
-
-<meta name="description" content="Bengkel Mulia Motor Curug melayani servis motor, ganti oli dan menyediakan spare part motor.">
 
 <style>
 * {
@@ -19,28 +16,35 @@
 
 body {
     font-family: Arial, sans-serif;
+    background: #f6f6f6;
     color: #222;
-    background: #f5f5f5;
+}
+
+:root {
+    --red: #e32626;
+    --dark: #151515;
 }
 
 header {
-    background: #151515;
+    background: var(--dark);
     color: white;
-    padding: 20px 7%;
+    padding: 18px 7%;
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 15px;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 99;
+    box-shadow: 0 3px 15px #0003;
 }
 
 .logo {
-    font-size: 24px;
+    font-size: 23px;
     font-weight: bold;
 }
 
 .logo span {
-    color: #ef2929;
+    color: #ff3838;
 }
 
 nav {
@@ -56,185 +60,284 @@ nav a {
 }
 
 nav a:hover {
-    color: #ff4444;
+    color: #ff4545;
 }
 
 .hero {
-    min-height: 480px;
-    background: linear-gradient(120deg, #111, #9f1717);
-    color: white;
+    min-height: 520px;
+    padding: 90px 8%;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
     align-items: center;
-    text-align: center;
-    padding: 60px 20px;
+    color: white;
+    background:
+    linear-gradient(90deg, #090909eF, #1119),
+    url("https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=1600")
+    center/cover;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero small {
+    color: #ff5555;
+    font-weight: bold;
+    letter-spacing: 3px;
 }
 
 .hero h1 {
-    font-size: clamp(30px, 5vw, 50px);
-    margin-bottom: 20px;
+    font-size: clamp(35px, 6vw, 58px);
+    margin: 20px 0;
+    line-height: 1.15;
 }
 
 .hero p {
-    max-width: 650px;
-    line-height: 1.8;
     color: #eee;
+    line-height: 1.8;
+    font-size: 17px;
 }
 
 .btn {
     display: inline-block;
-    padding: 14px 25px;
-    margin-top: 22px;
-    background: #e62929;
+    background: var(--red);
     color: white;
+    padding: 14px 24px;
     border-radius: 7px;
     text-decoration: none;
     font-weight: bold;
+    margin-top: 22px;
     transition: .3s;
+    border: none;
 }
 
 .btn:hover {
-    background: #b71919;
-    transform: translateY(-2px);
+    background: #b81717;
+    transform: translateY(-3px);
+}
+
+.btn-dark {
+    background: #222;
 }
 
 section {
     padding: 75px 7%;
 }
 
-.section-title {
+.heading {
     text-align: center;
-    font-size: 32px;
-    margin-bottom: 12px;
+    margin-bottom: 42px;
 }
 
-.section-desc {
-    text-align: center;
+.heading span {
+    color: var(--red);
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.heading h2 {
+    font-size: 34px;
+    margin-top: 10px;
+}
+
+.heading p {
     color: #777;
-    margin-bottom: 40px;
+    margin-top: 12px;
 }
 
 .about {
-    max-width: 800px;
-    margin: auto;
-    text-align: center;
-    line-height: 1.9;
-    font-size: 16px;
-}
-
-.grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 25px;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
 }
 
-.card {
+.about img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.about-text h2 {
+    font-size: 32px;
+    margin-bottom: 18px;
+}
+
+.about-text p {
+    line-height: 1.9;
+    color: #666;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap: 22px;
+}
+
+.feature {
     background: white;
-    border-radius: 12px;
-    padding: 25px;
+    padding: 30px 20px;
     text-align: center;
-    box-shadow: 0 5px 20px rgba(0,0,0,.07);
-    transition: .3s;
+    border-radius: 13px;
+    box-shadow: 0 5px 20px #0000000b;
+    border-bottom: 4px solid var(--red);
 }
 
-.card:hover {
-    transform: translateY(-5px);
-}
-
-.service-icon {
-    font-size: 42px;
+.feature .icon {
+    font-size: 43px;
     margin-bottom: 15px;
 }
 
-.card h3 {
+.feature h3 {
     margin-bottom: 12px;
 }
 
-.card p {
+.feature p {
     color: #777;
     line-height: 1.7;
 }
 
-.product-image {
+.products {
+    background: #ededed;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 25px;
+}
+
+.product {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #00000012;
+    transition: .3s;
+}
+
+.product:hover {
+    transform: translateY(-7px);
+}
+
+.product img {
     width: 100%;
-    height: 190px;
+    height: 230px;
     object-fit: cover;
-    border-radius: 8px;
-    background: #eee;
+    display: block;
+    background: #ddd;
+}
+
+.product-info {
+    padding: 22px;
+}
+
+.product-info h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.product-info p {
+    color: #777;
+    line-height: 1.6;
+    min-height: 48px;
 }
 
 .price {
-    color: #e62929;
+    color: var(--red);
     font-size: 23px;
     font-weight: bold;
+    margin-top: 15px;
+}
+
+.product .btn {
+    width: 100%;
+    text-align: center;
     margin-top: 18px;
 }
 
-.contact {
-    background: #1b1b1b;
+.promo {
+    background: linear-gradient(120deg,#191919,#8e1111);
     color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.promo h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.promo p {
+    color: #eee;
+    line-height: 1.8;
+}
+
+.contact {
+    background: white;
     text-align: center;
 }
 
-.contact p {
-    margin-top: 15px;
+.contact-box {
+    background: #f6f6f6;
+    max-width: 650px;
+    margin: auto;
+    padding: 35px;
+    border-radius: 15px;
+}
+
+.contact-box p {
+    margin: 15px 0;
     line-height: 1.7;
 }
 
-.whatsapp-btn {
-    background: #20bd5a;
-}
-
-.whatsapp-btn:hover {
-    background: #138c43;
-}
-
 footer {
-    background: #101010;
-    color: #bbb;
+    background: #111;
+    color: white;
     text-align: center;
-    padding: 25px 15px;
-    font-size: 14px;
+    padding: 30px 15px;
+    line-height: 1.8;
 }
 
-.wa-floating {
+.wa-float {
     position: fixed;
+    right: 20px;
     bottom: 22px;
-    right: 22px;
     z-index: 100;
     background: #20bd5a;
     color: white;
-    padding: 15px 20px;
-    border-radius: 40px;
     text-decoration: none;
+    padding: 16px 21px;
+    border-radius: 50px;
     font-weight: bold;
-    box-shadow: 0 4px 15px #0004;
+    box-shadow: 0 5px 20px #0004;
 }
 
-.wa-floating:hover {
-    background: #138c43;
-}
-
-@media(max-width:600px) {
+@media(max-width:700px) {
     header {
-        justify-content: center;
+        flex-direction: column;
+        gap: 15px;
     }
 
     nav {
         justify-content: center;
-        gap: 14px;
+        gap: 13px;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 450px;
+        padding: 65px 7%;
     }
 
     section {
         padding: 55px 5%;
     }
 
-    .hero {
-        min-height: 400px;
-    }
-
-    .section-title {
+    .heading h2 {
         font-size: 27px;
     }
 }
@@ -243,11 +346,8 @@ footer {
 
 <body>
 
-<!-- HEADER -->
 <header>
-    <div class="logo">
-        MULIA <span>MOTOR</span>
-    </div>
+    <div class="logo">MULIA <span>MOTOR</span></div>
 
     <nav>
         <a href="#home">Beranda</a>
@@ -260,217 +360,218 @@ footer {
 
 <!-- BERANDA -->
 <section class="hero" id="home">
+    <div class="hero-content">
+        <small>SELAMAT DATANG DI</small>
 
-    <h1>BENGKEL MULIA MOTOR CURUG</h1>
+        <h1>BENGKEL MULIA MOTOR CURUG</h1>
 
-    <p>
-        Selamat datang di Bengkel Mulia Motor Curug.
-        Kami menyediakan layanan servis motor,
-        penggantian oli dan berbagai kebutuhan spare part
-        untuk kendaraan kesayangan Anda.
-    </p>
+        <p>
+            Solusi kebutuhan kendaraan bermotor Anda.
+            Melayani servis motor, penggantian oli,
+            dan menyediakan berbagai spare part motor
+            untuk kebutuhan sehari-hari.
+        </p>
 
-    <a href="#produk" class="btn">
-        LIHAT PRODUK KAMI
-    </a>
+        <a href="#produk" class="btn">
+            LIHAT PRODUK KAMI
+        </a>
 
+        <a href="#kontak" class="btn btn-dark">
+            HUBUNGI KAMI
+        </a>
+    </div>
 </section>
 
 <!-- TENTANG -->
 <section id="tentang">
-
-    <h2 class="section-title">Tentang Kami</h2>
-
-    <p class="section-desc">
-        Bengkel Mulia Motor Curug
-    </p>
-
     <div class="about">
-        <p>
-            Bengkel Mulia Motor Curug hadir untuk membantu
-            memenuhi kebutuhan perawatan dan perlengkapan
-            kendaraan bermotor. Kami menyediakan layanan
-            servis, penggantian oli serta berbagai suku
-            cadang motor.
-        </p>
-    </div>
 
+        <img
+        src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=900"
+        alt="Perawatan kendaraan">
+
+        <div class="about-text">
+            <span style="color:#e32626;font-weight:bold">
+                TENTANG KAMI
+            </span>
+
+            <h2>Melayani Kebutuhan Motor Anda</h2>
+
+            <p>
+                Bengkel Mulia Motor Curug merupakan tempat
+                untuk memenuhi kebutuhan perawatan kendaraan
+                dan perlengkapan motor.
+            </p>
+
+            <p>
+                Kami menyediakan layanan servis, ganti oli,
+                dan berbagai pilihan suku cadang motor.
+                Silakan hubungi kami untuk informasi produk
+                dan layanan lebih lanjut.
+            </p>
+
+            <a href="#layanan" class="btn">SELENGKAPNYA</a>
+        </div>
+
+    </div>
 </section>
 
 <!-- LAYANAN -->
-<section id="layanan">
+<section id="layanan" style="background:#f0f0f0">
 
-    <h2 class="section-title">Layanan Kami</h2>
+    <div class="heading">
+        <span>APA YANG KAMI SEDIAKAN?</span>
+        <h2>Layanan Kami</h2>
+        <p>Kebutuhan kendaraan Anda tersedia di sini</p>
+    </div>
 
-    <p class="section-desc">
-        Solusi kebutuhan kendaraan Anda
-    </p>
+    <div class="features">
 
-    <div class="grid">
-
-        <div class="card">
-            <div class="service-icon">🔧</div>
+        <div class="feature">
+            <div class="icon">🔧</div>
             <h3>Servis Motor</h3>
-            <p>
-                Perawatan dan pemeriksaan rutin
-                untuk menjaga kondisi kendaraan.
-            </p>
+            <p>Perawatan dan pemeriksaan kendaraan bermotor.</p>
         </div>
 
-        <div class="card">
-            <div class="service-icon">🛢️</div>
+        <div class="feature">
+            <div class="icon">🛢️</div>
             <h3>Ganti Oli</h3>
-            <p>
-                Penggantian oli mesin untuk
-                membantu menjaga performa motor.
-            </p>
+            <p>Penggantian oli untuk membantu menjaga mesin motor.</p>
         </div>
 
-        <div class="card">
-            <div class="service-icon">⚙️</div>
+        <div class="feature">
+            <div class="icon">⚙️</div>
             <h3>Spare Part</h3>
-            <p>
-                Menyediakan berbagai kebutuhan
-                suku cadang kendaraan motor.
-            </p>
+            <p>Menyediakan kebutuhan suku cadang motor.</p>
+        </div>
+
+        <div class="feature">
+            <div class="icon">🏍️</div>
+            <h3>Konsultasi</h3>
+            <p>Tanyakan kebutuhan kendaraan melalui WhatsApp.</p>
         </div>
 
     </div>
-
 </section>
 
 <!-- PRODUK -->
-<section id="produk">
+<section class="products" id="produk">
 
-    <h2 class="section-title">Produk Kami</h2>
+    <div class="heading">
+        <span>KOLEKSI KAMI</span>
+        <h2>Produk Bengkel</h2>
+        <p>Pilihan kebutuhan kendaraan bermotor Anda</p>
+    </div>
 
-    <p class="section-desc">
-        Temukan kebutuhan motor Anda di sini
-    </p>
+    <div class="product-grid">
 
-    <div class="grid">
-
-        <!-- PRODUK 1 -->
-        <div class="card">
-
+        <div class="product">
             <img
-                class="product-image"
-                src="https://placehold.co/500x350/eeeeee/333333?text=Oli+Motor"
-                alt="Oli Motor">
+            src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=700"
+            alt="Oli dan perawatan motor">
 
-            <h3>Oli Motor</h3>
+            <div class="product-info">
+                <h3>Oli Motor</h3>
+                <p>Produk oli untuk perawatan mesin motor.</p>
+                <div class="price">Rp50.000</div>
 
-            <p>
-                Oli untuk kebutuhan perawatan mesin motor.
-            </p>
-
-            <div class="price">Rp50.000</div>
-
-            <a
-                class="btn whatsapp-btn"
-                href="https://wa.me/6285161478016?text=Halo%20Bengkel%20Mulia%20Motor%2C%20saya%20ingin%20bertanya%20tentang%20Oli%20Motor."
+                <a class="btn"
+                href="https://wa.me/6285161478016?text=Halo%20Bengkel%20Mulia%20Motor.%20Saya%20ingin%20bertanya%20tentang%20produk%20Oli%20Motor.%20Mohon%20informasi%20stok%20dan%20harganya."
                 target="_blank">
-                Tanya Produk
-            </a>
-
+                    TANYA PRODUK
+                </a>
+            </div>
         </div>
 
-        <!-- PRODUK 2 -->
-        <div class="card">
-
+        <div class="product">
             <img
-                class="product-image"
-                src="https://placehold.co/500x350/eeeeee/333333?text=Busi+Motor"
-                alt="Busi Motor">
+            src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=700"
+            alt="Busi dan perlengkapan motor">
 
-            <h3>Busi Motor</h3>
+            <div class="product-info">
+                <h3>Busi Motor</h3>
+                <p>Suku cadang untuk sistem pengapian motor.</p>
+                <div class="price">Rp20.000</div>
 
-            <p>
-                Suku cadang untuk sistem pengapian motor.
-            </p>
-
-            <div class="price">Rp20.000</div>
-
-            <a
-                class="btn whatsapp-btn"
-                href="https://wa.me/6285161478016?text=Halo%20Bengkel%20Mulia%20Motor%2C%20saya%20ingin%20bertanya%20tentang%20Busi%20Motor."
+                <a class="btn"
+                href="https://wa.me/6285161478016?text=Halo%20Bengkel%20Mulia%20Motor.%20Saya%20ingin%20bertanya%20tentang%20Busi%20Motor.%20Mohon%20informasi%20stok%20dan%20harganya."
                 target="_blank">
-                Tanya Produk
-            </a>
-
+                    TANYA PRODUK
+                </a>
+            </div>
         </div>
 
-        <!-- PRODUK 3 -->
-        <div class="card">
-
+        <div class="product">
             <img
-                class="product-image"
-                src="https://placehold.co/500x350/eeeeee/333333?text=Spare+Part"
-                alt="Spare Part Motor">
+            src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?w=700"
+            alt="Spare part motor">
 
-            <h3>Spare Part Motor</h3>
+            <div class="product-info">
+                <h3>Spare Part Motor</h3>
+                <p>Berbagai kebutuhan suku cadang kendaraan.</p>
+                <div class="price">Rp35.000</div>
 
-            <p>
-                Berbagai kebutuhan suku cadang motor.
-            </p>
-
-            <div class="price">Rp35.000</div>
-
-            <a
-                class="btn whatsapp-btn"
-                href="https://wa.me/6285161478016?text=Halo%20Bengkel%20Mulia%20Motor%2C%20saya%20ingin%20bertanya%20tentang%20Spare%20Part."
+                <a class="btn"
+                href="https://wa.me/6285161478016?text=Halo%20Bengkel%20Mulia%20Motor.%20Saya%20ingin%20bertanya%20tentang%20Spare%20Part%20Motor.%20Mohon%20informasi%20stok%20dan%20harganya."
                 target="_blank">
-                Tanya Produk
-            </a>
-
+                    TANYA PRODUK
+                </a>
+            </div>
         </div>
 
     </div>
+</section>
 
+<!-- PROMO -->
+<section class="promo">
+    <h2>Butuh Spare Part atau Servis Motor?</h2>
+    <p>
+        Jangan ragu menghubungi Bengkel Mulia Motor Curug.
+        Kami siap membantu memberikan informasi kebutuhan motor Anda.
+    </p>
+
+    <a class="btn"
+    href="https://wa.me/6285161478016?text=Halo%20Bengkel%20Mulia%20Motor.%20Saya%20ingin%20bertanya%20tentang%20layanan%20bengkel."
+    target="_blank">
+        HUBUNGI SEKARANG
+    </a>
 </section>
 
 <!-- KONTAK -->
 <section class="contact" id="kontak">
 
-    <h2 class="section-title">Hubungi Kami</h2>
+    <div class="heading">
+        <span>HUBUNGI KAMI</span>
+        <h2>Kontak Bengkel</h2>
+        <p>Kami siap membantu kebutuhan kendaraan Anda</p>
+    </div>
 
-    <p>
-        <strong>Bengkel Mulia Motor Curug</strong>
-    </p>
+    <div class="contact-box">
+        <h3>Bengkel Mulia Motor Curug</h3>
 
-    <p>
-        📍 Curug, Tangerang
-    </p>
+        <p>📍 Curug, Tangerang</p>
 
-    <p>
-        Punya pertanyaan tentang produk atau ingin
-        melakukan servis motor? Hubungi kami langsung.
-    </p>
+        <p>📱 WhatsApp: 085161478016</p>
 
-    <a
-        class="btn whatsapp-btn"
-        href="https://wa.me/6285161478016?text=Halo%20Bengkel%20Mulia%20Motor%2C%20saya%20ingin%20bertanya."
+        <a class="btn"
+        href="https://wa.me/6285161478016?text=Halo%20Bengkel%20Mulia%20Motor%20Curug.%20Saya%20ingin%20bertanya."
         target="_blank">
-        CHAT WHATSAPP SEKARANG
-    </a>
+            CHAT WHATSAPP
+        </a>
+    </div>
 
 </section>
 
-<!-- FOOTER -->
 <footer>
-
-    <p>
-        © 2026 Bengkel Mulia Motor Curug.
-        All Rights Reserved.
-    </p>
-
+    <h3>BENGKEL MULIA MOTOR CURUG</h3>
+    <p>Solusi Kebutuhan Kendaraan Bermotor Anda</p>
+    <p>© 2026 Bengkel Mulia Motor Curug</p>
 </footer>
 
-<!-- WHATSAPP MELAYANG -->
-<a
-    class="wa-floating"
-    href="https://wa.me/6285161478016"
-    target="_blank">
+<!-- TOMBOL WHATSAPP MENGAMBANG -->
+<a class="wa-float"
+href="https://wa.me/6285161478016?text=Halo%20Bengkel%20Mulia%20Motor%20Curug.%20Saya%20ingin%20bertanya.%0A%0ASilakan%20pilih%20menu%20berikut%3A%0A1.%20Servis%20motor%0A2.%20Ganti%20oli%0A3.%20Spare%20part%0A4.%20Tanya%20harga%20produk%0A5.%20Informasi%20lokasi%20bengkel%0A%0APilihan%20saya%3A"
+target="_blank">
     ☎ WhatsApp
 </a>
 
