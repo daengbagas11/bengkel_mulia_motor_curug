@@ -219,10 +219,19 @@ section {
     color: white;
     text-decoration: none;
     font-weight: bold;
+    margin-top: 9px;
 }
 
 .product-info a:hover {
     background: #168644;
+}
+
+.product-info a.shopee-link {
+    background: #ee4d2d;
+}
+
+.product-info a.shopee-link:hover {
+    background: #d83b20;
 }
 
 .promo {
@@ -273,11 +282,10 @@ footer {
     display: block;
 }
 
-.whatsapp-float {
+.whatsapp-float,
+.shopee-float {
     position: fixed;
     bottom: 22px;
-    right: 22px;
-    background: #20b85a;
     color: white;
     text-decoration: none;
     padding: 15px 19px;
@@ -285,6 +293,16 @@ footer {
     font-weight: bold;
     box-shadow: 0 4px 15px #0003;
     z-index: 99;
+}
+
+.whatsapp-float {
+    right: 22px;
+    background: #20b85a;
+}
+
+.shopee-float {
+    left: 22px;
+    background: #ee4d2d;
 }
 
 @media(max-width:600px) {
@@ -303,6 +321,21 @@ footer {
 
     .secondary-btn {
         margin: 12px 0 0;
+    }
+
+    .whatsapp-float,
+    .shopee-float {
+        bottom: 14px;
+        padding: 12px 14px;
+        font-size: 13px;
+    }
+
+    .whatsapp-float {
+        right: 12px;
+    }
+
+    .shopee-float {
+        left: 12px;
     }
 }
 </style>
@@ -399,6 +432,7 @@ footer {
                     <p>Oli untuk kebutuhan perawatan mesin motor.</p>
                     <div class="price">Rp50.000</div>
                     <a href="#" onclick="productWA('Oli Motor');return false;">Tanya Produk</a>
+                    <a class="shopee-link" href="https://id.shp.ee/ZsDZWgJu" target="_blank" rel="noopener noreferrer">Beli di Shopee</a>
                 </div>
             </div>
 
@@ -409,6 +443,7 @@ footer {
                     <p>Suku cadang untuk sistem pengapian motor.</p>
                     <div class="price">Rp20.000</div>
                     <a href="#" onclick="productWA('Busi Motor');return false;">Tanya Produk</a>
+                    <a class="shopee-link" href="https://id.shp.ee/ZsDZWgJu" target="_blank" rel="noopener noreferrer">Beli di Shopee</a>
                 </div>
             </div>
 
@@ -419,6 +454,7 @@ footer {
                     <p>Berbagai kebutuhan suku cadang motor.</p>
                     <div class="price">Rp35.000</div>
                     <a href="#" onclick="productWA('Spare Part Motor');return false;">Tanya Produk</a>
+                    <a class="shopee-link" href="https://id.shp.ee/ZsDZWgJu" target="_blank" rel="noopener noreferrer">Beli di Shopee</a>
                 </div>
             </div>
 
@@ -474,6 +510,10 @@ footer {
         <button class="primary-btn" onclick="openWA('Halo Bengkel Mulia Motor, saya ingin bertanya.')">
             Chat WhatsApp
         </button>
+
+        <a class="secondary-btn" href="https://id.shp.ee/ZsDZWgJu" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin-top:18px; background:#ee4d2d; color:white;">
+            Kunjungi Shopee
+        </a>
     </section>
 
 </div>
@@ -484,9 +524,15 @@ footer {
     <p>© 2026 Bengkel Mulia Motor. All Rights Reserved.</p>
 </footer>
 
+<a class="shopee-float"
+   href="https://id.shp.ee/ZsDZWgJu"
+   target="_blank" rel="noopener noreferrer">
+   🛍 Shopee
+</a>
+
 <a class="whatsapp-float"
    href="https://wa.me/6285161478016?text=Halo%20Bengkel%20Mulia%20Motor"
-   target="_blank">
+   target="_blank" rel="noopener noreferrer">
    ☎ WhatsApp
 </a>
 
